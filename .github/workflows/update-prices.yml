@@ -1,0 +1,43 @@
+name: Update card prices
+
+# 매일 09:00 KST (UTC 00:00) 에 TCGdex 시세 + 환율을 갱신해 data/cards.json 을 커밋한다.
+# 수동 실행: Actions 탭 → Update card prices → Run workflow
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh TCGdex prices + exchange rate
+        run: python3 update_data.py
+
+      - name: Commit data/cards.json if changed
+        run: |
+          if git diff --quiet -- data/cards.json; then
+            echo "no changes in data/cards.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cards.json
+          git commit -m "chore: daily card price update ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+          git push

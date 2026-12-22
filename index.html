@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>포켓몬 카드 시세 도감 — 글로벌·한글판 시세 비교</title>
+<meta name="description" content="포켓몬 카드 글로벌 시세(TCGplayer USD·Cardmarket EUR)를 원화로 환산해 한글판 참고 시세와 함께 보여 주는 무료 시세 도감. 인기 카드 TOP, 세트 도감 221개, 등급순 보기, 관심·보유 체크리스트를 매일 업데이트합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="포켓몬 카드 시세 도감 — 글로벌·한글판 시세 비교">
+<meta property="og:description" content="글로벌(TCGplayer·Cardmarket) + 한글판 참고 시세를 원화로 함께. 인기 카드 TOP, 세트 도감 221개, 등급순 보기, 관심·보유 체크리스트.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="app-title">포켓몬 카드 시세 도감</h1>
+    <p class="app-sub">글로벌 시세(TCGplayer·Cardmarket) + 한글판 참고 시세 · 매일 업데이트</p>
+    <section class="meta" aria-label="시세 기준 정보">
+      <div class="meta-cell">
+        <span class="meta-k">최종 시세 업데이트</span>
+        <span class="meta-v" id="updatedAt">—</span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-k">환율 기준 (원화 참고 환산)</span>
+        <span class="meta-v" id="rateUsd">—</span>
+        <span class="meta-s" id="rateEur">—</span>
+      </div>
+      <div class="meta-cell">
+        <span class="meta-k">데이터</span>
+        <span class="meta-s" id="rateDate">—</span>
+        <span class="meta-s" id="heroCounts">—</span>
+      </div>
+    </section>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="보기 선택"></nav>
+  <main id="view">
+    <div class="empty small">시세 데이터를 불러오는 중…</div>
+  </main>
+
+  <footer class="site-foot">
+    <p><b>비공식 팬 제작 시세 참고 페이지</b>입니다. Nintendo · Creatures · GAME FREAK · The Pokémon Company와 제휴하거나 후원받지 않았어요. 카드 이미지·세트 정보 출처는 TCGdex, 글로벌 시세는 TCGplayer(USD)·Cardmarket(EUR), 환율은 open.er-api.com 기준이에요. 한글판 참고 시세는 스냅홀로·포케폴리오·TCG뉴스 등 공개 자료에서 확인한 <b>미감정 참고값</b>으로, 카드 상태와 거래 시점에 따라 실제 거래가와 다를 수 있어요.</p>
+    <p>최종 시세 업데이트 <span id="footUpdatedAt">—</span> · 대표 카드 <span id="footTotal">—</span>장 · 한글판 참고 시세 <span id="footKorean">—</span>장 · 세트 <span id="footSets">—</span>개</p>
+    <p>이 사이트의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </footer>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <section class="sheet-panel" role="dialog" aria-modal="true" aria-label="카드 상세">
+    <div class="sheet-top">
+      <button class="btn" id="sheetBack" type="button" hidden>← 세트 구성</button>
+      <button class="icon-close" id="sheetClose" type="button" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div id="sheetBody"></div>
+  </section>
+</div>
+
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.4A5.3 5.3 0 0 1 12 5.5a5.3 5.3 0 0 1 9.2 6.1C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-check" viewBox="0 0 24 24"><polyline points="4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap"><div class="empty"><h3>자바스크립트가 필요해요</h3><p>이 페이지는 카드 시세·세트 도감을 보여 주기 위해 브라우저의 자바스크립트를 사용해요. 브라우저 설정에서 자바스크립트를 켜고 다시 열어 주세요.</p></div></div>
+</noscript>
+</body>
+</html>
