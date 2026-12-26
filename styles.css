@@ -293,3 +293,11 @@ b.up{color:var(--up)} b.down{color:var(--down)} b.flat{color:var(--text)}
 .toast{position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(8px); background:var(--key); color:var(--on-key);
   border-radius:999px; padding:11px 18px; font-size:13px; font-weight:700; z-index:80; opacity:0; pointer-events:none; transition:opacity .18s ease-out, transform .18s ease-out; max-width:calc(100vw - 32px); text-align:center}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* cross-app links */
+.cross-apps{margin-top:18px; padding:14px 16px; background:var(--card); border-radius:var(--r)}
+.cross-apps h2{font-size:15px; font-weight:800; margin:0 0 10px; letter-spacing:-.01em}
+.cross-apps ul{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+@media (min-width:620px){ .cross-apps ul{grid-template-columns:1fr 1fr} }
+.cross-apps a{display:block; padding:10px 12px; border-radius:var(--r2); background:var(--fill); color:var(--text); text-decoration:none; font-size:14px; font-weight:700}
+.cross-apps a span{display:block; font-size:12px; font-weight:500; color:var(--quiet); margin-top:2px}
