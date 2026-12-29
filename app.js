@@ -15,6 +15,7 @@
   };
   const CP_LINK_ATTRS = 'target="_blank" rel="noopener noreferrer sponsored"';
   const KIT_URL = 'https://www.latpeed.com/products/zVjfd';
+  const KMONG_KIT_URL = 'https://kmong.com/gig/965259';
 
   const TABS = [
     ['popular', '인기 TOP'], ['sets', '세트 도감'], ['ranking', '시세 랭킹'], ['korean', '한글판 시세'],
@@ -211,16 +212,22 @@
         '<span class="kit-tag">직접 만든 엑셀 키트 · AI 머니노트</span>' +
         '<h3 class="kit-title">포켓몬 카드 시세 비교·수집 체크리스트 엑셀 키트</h3>' +
         '<p class="kit-desc">글로벌·한글판 시세를 같은 원화로 비교하고, 보유 카드·매입 장부·세트별 수집률을 엑셀 하나로 관리하세요.</p>' +
-        '<a class="btn key kit-btn" href="' + KIT_URL + '" target="_blank" rel="noopener noreferrer">키트 보러가기 · 18,000원 →</a>' +
+        '<div class="kit-btns">' +
+          '<a class="btn key kit-btn" href="' + KIT_URL + '" target="_blank" rel="noopener noreferrer">키트 보러가기 · 18,000원 →</a>' +
+          '<a class="btn kit-btn-alt" href="' + KMONG_KIT_URL + '" target="_blank" rel="noopener noreferrer">크몽에서 받기 · 18,000원 →</a>' +
+        '</div>' +
       '</div>' +
     '</section>';
   }
   function kitCtaBlock(){
-    return '<a class="kit-cta" href="' + KIT_URL + '" target="_blank" rel="noopener noreferrer" aria-label="포켓몬 카드 시세 비교·수집 체크리스트 엑셀 키트 보러가기">' +
+    return '<div class="kit-cta-wrap">' +
+      '<a class="kit-cta" href="' + KIT_URL + '" target="_blank" rel="noopener noreferrer" aria-label="포켓몬 카드 시세 비교·수집 체크리스트 엑셀 키트 보러가기 (래피드)">' +
       '<img class="kit-cta-thumb" src="assets/kit-thumb.jpg" alt="" loading="lazy" width="480" height="480">' +
       '<span class="kit-cta-body"><span class="kit-cta-title">이 카드 시세를 엑셀로 정리하고 싶다면</span>' +
       '<span class="kit-cta-sub">포켓몬 카드 시세 비교·수집 체크리스트 엑셀 키트 · 18,000원</span></span>' +
-      '<span class="kit-cta-arrow" aria-hidden="true">→</span></a>';
+      '<span class="kit-cta-arrow" aria-hidden="true">→</span></a>' +
+      '<a class="kit-cta-alt" href="' + KMONG_KIT_URL + '" target="_blank" rel="noopener noreferrer">같은 키트 크몽에서도 받기 · 18,000원 ↗</a>' +
+      '</div>';
   }
 
   /* ------------------------------------------------------------ load */

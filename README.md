@@ -105,8 +105,10 @@ python3 update_data.py --dry-run  # 저장 없이 결과만 확인
   - 와이앤코 9포켓 양면 카드앨범(20매) — `https://link.coupang.com/a/jE2uEt1sd2` · 9,890원
   - 대가성 문구: **「이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.」** (인기 TOP 하단, 카드 상세 시트, 세트 상세 시트, 푸터에 노출)
   - 표시 가격은 2026-12-21 쿠팡 파트너스 확인 기준입니다. 가격이 바뀌면 `app.js` 의 `CP_ITEMS_HTML`·`CP_PILLS_HTML` 문구를 고치세요.
-- **래피드 5호 「포켓몬 카드 시세 비교·수집 체크리스트 엑셀 키트」** — `https://www.latpeed.com/products/zVjfd` · 18,000원. 인기 TOP 하단 CTA 배너(`kitBanner`)와 카드 상세 시트의 링크 블록(`kitCtaBlock`)에 연결.
-- 링크·가격·문구는 `app.js` 상단 `CP_URL`, `KIT_URL`, `CP_DISC` 또는 아래 HTML 템플릿에 모여 있습니다.
+- **5호 「포켓몬 카드 시세 비교·수집 체크리스트 엑셀 키트」** — 18,000원. 인기 TOP 하단 CTA 배너(`kitBanner`)와 카드 상세 시트의 링크 블록(`kitCtaBlock`)에 병행 연결.
+  - 래피드: `https://www.latpeed.com/products/zVjfd` (주 버튼)
+  - 크몽: `https://kmong.com/gig/965259` (2026-12-29 승인·판매 중 · 병행 버튼 `kit-btn-alt`·`kit-cta-alt`)
+- 링크·가격·문구는 `app.js` 상단 `CP_URL`, `KIT_URL`, `KMONG_KIT_URL`, `CP_DISC` 또는 아래 HTML 템플릿에 모여 있습니다.
 
 ## 검증 기록 (이 패키지 기준)
 
